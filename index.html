@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anna Bravo · Portafolio</title>
+  <meta name="description" content="Portafolio de Anna Bravo, estudiante de Ingeniería Industrial en la USFQ. Proyectos de análisis de datos con Power BI y Excel." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ========== VARIABLES ========== */
+    :root {
+      --primary: #0f172a;
+      --primary-light: #1e293b;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --text: #334155;
+      --text-light: #64748b;
+      --bg: #f8fafc;
+      --white: #ffffff;
+      --border: #e2e8f0;
+      --success: #059669;
+      --radius: 12px;
+      --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.07), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.05);
+      --transition: all 0.25s ease;
+    }
+
+    /* ========== RESET & BASE ========== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+      font-size: 16px;
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    .container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+    /* ========== HEADER / NAV ========== */
+    header {
+      position: fixed; top: 0; left: 0; right: 0;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      z-index: 1000;
+      transition: var(--transition);
+    }
+    header.scrolled { box-shadow: var(--shadow); }
+    nav { display: flex; justify-content: space-between; align-items: center; height: 70px; }
+    .logo { font-weight: 700; font-size: 1.8rem; color: var(--primary); }
+    .nav-links { display: flex; gap: 32px; }
+    .nav-links a { font-size: 0.95rem; font-weight: 500; color: var(--text); transition: var(--transition); }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-cta { background: var(--accent); color: white !important; padding: 8px 18px; border-radius: 8px; font-weight: 600; }
+    .nav-cta:hover { background: var(--accent-hover); color: white !important; }
+    .menu-toggle { display: none; background: none; border: none; cursor: pointer; font-size: 1.5rem; color: var(--primary); }
+
+    /* ========== HERO ========== */
+    .hero { padding: 140px 0 80px; background: linear-gradient(135deg, #f8fafc 0%, #e0e7ff 100%); }
+    .hero-content { display: grid; grid-template-columns: 1fr 280px; gap: 60px; align-items: center; }
+    .hero-text h1 { font-size: 2.6rem; font-weight: 700; color: var(--primary); line-height: 1.2; margin-bottom: 12px; }
+    .hero-text .subtitle { font-size: 1.25rem; font-weight: 500; color: var(--accent); margin-bottom: 20px; }
+    .hero-text p { color: var(--text-light); max-width: 520px; margin-bottom: 32px; }
+    .hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 24px; border-radius: 8px;
+      font-weight: 600; font-size: 0.95rem;
+      transition: var(--transition); cursor: pointer; border: none;
+    }
+    .btn-primary { background: var(--accent); color: white; }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn-outline { background: white; color: var(--primary); border: 1.5px solid var(--border); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .hero-photo {
+      width: 260px; height: 260px; border-radius: 50%;
+      object-fit: cover; border: 5px solid white;
+      box-shadow: var(--shadow-lg); margin: 0 auto; display: block;
+      background: #eef2ff;
+    }
+    .hero-photo-placeholder {
+      display: flex; align-items: center; justify-content: center;
+      width: 260px; height: 260px; border-radius: 50%;
+      border: 5px solid white; background: #eef2ff;
+      color: var(--text-light); font-size: 0.9rem; text-align: center;
+      line-height: 1.5; padding: 22px; box-sizing: border-box;
+      box-shadow: var(--shadow-lg); margin: 0 auto;
+    }
+
+    /* ========== SECTIONS ========== */
+    section { padding: 80px 0; }
+    .section-title { font-size: 1.85rem; font-weight: 700; color: var(--primary); margin-bottom: 12px; text-align: center; }
+    .section-subtitle { text-align: center; color: var(--text-light); max-width: 600px; margin: 0 auto 48px; }
+
+    /* ========== PROJECTS ========== */
+    .projects-grid { display: flex; flex-direction: column; gap: 0; }
+    .project-category { margin-top: 28px; }
+    .projects-toc {
+      display: flex; justify-content: center; align-items: center; flex-wrap: wrap;
+      gap: 10px; margin: 18px auto 24px; max-width: 700px;
+    }
+    .projects-toc a {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 8px 14px; border: 1px solid var(--border); border-radius: 999px;
+      background: #f8fafc; color: var(--primary); font-size: 0.9rem; font-weight: 600;
+      transition: var(--transition); text-align: center;
+    }
+    .projects-toc a:hover { background: #e0e7ff; border-color: #c7d2fe; color: var(--accent); }
+    .category-title { font-size: 1.6rem; color: var(--primary); margin-bottom: 16px; font-weight: 800; letter-spacing: -0.03em; }
+    .projects-tabs {
+      border: 1px solid var(--border); border-radius: 16px 16px 12px 12px;
+      overflow: hidden; background: white; box-shadow: var(--shadow);
+    }
+    .tabs-header {
+      display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 12px 0;
+      background: linear-gradient(#f8fafc, #eef2ff); border-bottom: 1px solid var(--border);
+    }
+    .tab-button {
+      position: relative; border: 1px solid var(--border); border-bottom: none;
+      background: #e5e7eb; color: var(--text-light);
+      padding: 12px 18px 11px; border-radius: 10px 10px 0 0;
+      font-weight: 700; cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+      font-size: 0.9rem; line-height: 1;
+    }
+    .tab-button:hover { background: #dbeafe; color: var(--primary); transform: translateY(-1px); }
+    .tab-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .tab-button.active {
+      background: white; color: var(--primary); border-color: var(--border);
+      box-shadow: 0 -2px 0 var(--accent) inset, 0 2px 0 rgba(37, 99, 235, 0.08);
+    }
+    .tab-button.active::before {
+      content: ""; position: absolute; left: 10px; right: 10px; bottom: -1px; height: 3px;
+      background: linear-gradient(90deg, var(--accent), #60a5fa); border-radius: 999px 999px 0 0;
+    }
+    .tab-panel { display: none; background: white; }
+    .tab-panel.active { display: block; }
+    .project-card { background: white; border: none; border-radius: 0; overflow: hidden; box-shadow: none; transition: var(--transition); }
+    .project-header { padding: 28px 32px 20px; border-bottom: 1px solid var(--border); }
+    .project-header h3 { font-size: 1.4rem; color: var(--primary); margin-bottom: 8px; }
+    .project-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .tag { background: #eff6ff; color: var(--accent); font-size: 0.78rem; font-weight: 600; padding: 4px 10px; border-radius: 20px; }
+    .project-desc { color: var(--text); margin-bottom: 12px; }
+    .project-insights { margin-top: 12px; }
+    .project-insights li { position: relative; padding-left: 18px; margin-bottom: 6px; color: var(--text); font-size: 0.95rem; }
+    .project-insights li::before { content: "→"; position: absolute; left: 0; color: var(--accent); font-weight: 600; }
+    .project-body { padding: 24px 32px; }
+    .screenshots { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .screenshot {
+      border-radius: 8px; overflow: hidden; border: 1px solid var(--border);
+      cursor: pointer; transition: var(--transition); background: #f1f5f9;
+      aspect-ratio: 16/10; display: flex; align-items: center; justify-content: center;
+      color: var(--text-light); font-size: 0.9rem;
+    }
+    .screenshot:hover { transform: scale(1.02); box-shadow: var(--shadow); }
+    .screenshot img { width: 100%; height: 100%; object-fit: cover; }
+    .screenshot img:not([src]) { display: none; }
+    .screenshot img[src] + span { display: none; }
+    .project-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .publish-note {
+      font-size: 0.85rem; color: var(--text-light); margin-top: 12px; padding: 10px 14px;
+      background: #f0fdf4; border-left: 3px solid var(--success); border-radius: 0 6px 6px 0;
+    }
+    .publish-note strong { color: var(--success); }
+
+    /* ========== EDUCATION ========== */
+    .timeline { max-width: 700px; margin: 0 auto; }
+    .timeline-item {
+      background: linear-gradient(180deg, #ffffff 0%, #f9fbff 100%);
+      border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 24px 28px; margin-bottom: 16px; box-shadow: var(--shadow); position: relative;
+    }
+    .timeline-item h3 { font-size: 1.15rem; color: var(--primary); margin-bottom: 4px; }
+    .timeline-item .org { font-weight: 500; color: var(--accent); margin-bottom: 6px; }
+    .timeline-item .date { font-size: 0.85rem; color: var(--text-light); }
+    .course-dropdown {
+      margin-top: 12px; border: 1px solid var(--border); border-radius: 12px;
+      background: linear-gradient(180deg, #f9fbff, #f3f7ff); overflow: hidden;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.04);
+    }
+    .course-dropdown summary {
+      list-style: none; cursor: pointer; padding: 12px 14px 12px 42px;
+      font-weight: 700; color: var(--primary);
+      background: linear-gradient(180deg, #eef4ff, #ebf2ff);
+      transition: var(--transition); position: relative; display: flex; align-items: center;
+    }
+    .course-dropdown summary::before {
+      content: '▾'; position: absolute; left: 16px; top: 50%;
+      transform: translateY(-50%); font-size: 1.1rem; color: var(--accent); transition: transform 0.2s ease;
+    }
+    .course-dropdown[open] summary::before { transform: translateY(-50%) rotate(180deg); }
+    .course-dropdown summary::-webkit-details-marker { display: none; }
+    .course-dropdown[open] summary { border-bottom: 1px solid var(--border); }
+    .course-dropdown summary:hover { background: #e0e7ff; }
+    .course-list { margin: 0; padding: 12px 18px 14px 34px; color: var(--text); }
+    .course-list li { margin-bottom: 8px; line-height: 1.5; }
+
+    /* ========== CONTACT ========== */
+    .contact-section { background: #233776; color: #363271; }
+    .contact-section .section-title { color: #f3e4e0; }
+    .contact-section .section-subtitle { color: #afb1ea; }
+    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; max-width: 800px; margin: 0 auto; }
+    .contact-card {
+      background: white; border: 1px solid rgba(230, 235, 241, 0.15); border-radius: var(--radius);
+      padding: 28px 24px; text-align: center; transition: var(--transition);
+      box-shadow: 0 18px 30px rgba(78, 80, 87, 0.25);
+    }
+    .contact-card:hover { transform: translateY(-3px); background: rgba(227, 230, 235, 0.98); }
+    .contact-card .icon { font-size: 1.8rem; margin-bottom: 12px; }
+    .contact-card h4 { font-size: 1rem; margin-bottom: 6px; }
+    .contact-card a { color: #3b3576; font-size: 0.95rem; }
+    .contact-card a:hover { text-decoration: underline; }
+
+    /* ========== FOOTER ========== */
+    footer { background: #0c1222; color: #94a3b8; text-align: center; padding: 28px 24px; font-size: 0.9rem; }
+    footer a { color: #93c5fd; }
+
+    /* ========== LIGHTBOX ========== */
+    .lightbox {
+      display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.9);
+      z-index: 2000; align-items: center; justify-content: center; padding: 24px;
+    }
+    .lightbox.active { display: flex; }
+    .lightbox img { max-width: 90%; max-height: 85vh; border-radius: 8px; box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.4); }
+    .lightbox-close { position: absolute; top: 24px; right: 32px; background: none; border: none; color: white; font-size: 2rem; cursor: pointer; }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 900px) {
+      .hero-content { grid-template-columns: 1fr; text-align: center; }
+      .hero-text p { margin-left: auto; margin-right: auto; }
+      .hero-buttons { justify-content: center; }
+      .hero-photo { order: -1; width: 200px; height: 200px; }
+    }
+    @media (max-width: 700px) {
+      .nav-links {
+        display: none; position: absolute; top: 70px; left: 0; right: 0;
+        background: white; flex-direction: column; padding: 20px 24px;
+        border-bottom: 1px solid var(--border); gap: 16px;
+      }
+      .nav-links.open { display: flex; }
+      .menu-toggle { display: block; }
+      .hero-text h1 { font-size: 2rem; }
+      section { padding: 60px 0; }
+      .project-header, .project-body { padding: 20px; }
+      .logo { font-size: 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== HEADER ========== -->
+  <header id="header">
+    <nav class="container">
+      <a href="#inicio" class="logo">Anna Bravo</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menú">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#education">Educación</a></li>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#contacto" class="nav-cta">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero" id="inicio">
+    <div class="container hero-content">
+      <div class="hero-text">
+        <!-- CAMBIAR: Nombre completo -->
+        <h1>Anna Victoria Bravo Sevilla</h1>
+        <!-- CAMBIAR: Título profesional -->
+        <p class="subtitle">Estudiante de Ingeniería Industrial · Análisis de datos</p>
+        <!-- CAMBIAR: Descripción corta -->
+        <p>
+          Estudiante de Ingeniería Industrial en la Universidad San Francisco de Quito.
+          Me interesa convertir datos de operaciones y producción en reportes claros
+          que ayuden a tomar mejores decisiones. Aquí reúno los proyectos que he
+          desarrollado en Power BI y Excel.
+        </p>
+        <div class="hero-buttons">
+          <a href="#proyectos" class="btn btn-primary">Ver Proyectos</a>
+          <!-- CAMBIAR: Link a LinkedIn
+          <a href="https://linkedin.com/in/TU_USUARIO" target="_blank" class="btn btn-outline">LinkedIn</a>
+          -->
+        </div>
+      </div>
+      <div>
+        <!-- CAMBIAR: Foto profesional -->
+        <div class="hero-photo-placeholder" aria-label="Anna Bravo" style="font-size:4rem;font-weight:700;color:#2563eb;">AB</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== EDUCATION ========== -->
+  <section id="education" style="background: white;">
+    <div class="container">
+      <h2 class="section-title">Educación</h2>
+      <p class="section-subtitle">Formación, cursos y certificaciones</p>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <h3>Ingeniería Industrial</h3>
+          <p class="org">Universidad San Francisco de Quito</p>
+          <p class="date">Graduación esperada en 2027</p>
+        </div>
+
+        <div class="timeline-item">
+          <h3>Cursos y Certificaciones</h3>
+          <!-- CAMBIAR: links reales de cada certificado -->
+          <details class="course-dropdown">
+            <summary>Excel</summary>
+            <ul class="course-list">
+              <li><a href="https://estudusfqedu-my.sharepoint.com/:b:/r/personal/abravos_estud_usfq_edu_ec/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fabravos%5Festud%5Fusfq%5Fedu%5Fec%2FDocuments%2FPortafolio%5FIIN2002%5FABravo%5FFall%5F202610%2FCertificados%2FExcel%2FIntro%5FExcel%5FDataCamp%5FABravo%5FOct2026%2Epdf&amp;parent=%2Fpersonal%2Fabravos%5Festud%5Fusfq%5Fedu%5Fec%2FDocuments%2FPortafolio%5FIIN2002%5FABravo%5FFall%5F202610%2FCertificados%2FExcel&amp;share=cQrbYjakBQ%5F1TLRweXMHwtq6EgUDsaiU7uLAkurgYYa%2Da%2D0pqg" target="_blank" rel="noopener">Introduction to Excel | DataCamp | Oct 2026</a></li>
+            </ul>
+          </details>
+          <details class="course-dropdown">
+            <summary>Power BI</summary>
+            <ul class="course-list">
+              <li><a href="https://estudusfqedu-my.sharepoint.com/:b:/r/personal/abravos_estud_usfq_edu_ec/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fabravos%5Festud%5Fusfq%5Fedu%5Fec%2FDocuments%2FPortafolio%5FIIN2002%5FABravo%5FFall%5F202610%2FCertificados%2FPower%20BI%2FIntro%5FPowerBI%5FDataCamp%5FABravo%5FOct2026%2Epdf&amp;parent=%2Fpersonal%2Fabravos%5Festud%5Fusfq%5Fedu%5Fec%2FDocuments%2FPortafolio%5FIIN2002%5FABravo%5FFall%5F202610%2FCertificados%2FPower%20BI&amp;share=cQoShNhPtujXSJEjoWV3wvK5EgUDzdfwvhUy79nY%2Di%2Dw%5Fl63qA" target="_blank" rel="noopener">Introduction to Power BI | DataCamp | Oct 2026</a></li>
+              <li><a href="https://estudusfqedu-my.sharepoint.com/:b:/r/personal/abravos_estud_usfq_edu_ec/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fabravos%5Festud%5Fusfq%5Fedu%5Fec%2FDocuments%2FPortafolio%5FIIN2002%5FABravo%5FFall%5F202610%2FCertificados%2FPower%20BI%2FData%5FPreparation%5FPowerBI%5FDataCamp%5FABravo%5FNov2026%2Epdf&amp;parent=%2Fpersonal%2Fabravos%5Festud%5Fusfq%5Fedu%5Fec%2FDocuments%2FPortafolio%5FIIN2002%5FABravo%5FFall%5F202610%2FCertificados%2FPower%20BI&amp;share=cQouaZjes1K3RY3iNo1v2OYZEgUDXRabYDt1Iz4rMywiX91llw" target="_blank" rel="noopener">Data Preparation in Power BI | DataCamp | Nov 2026</a></li>
+              <li><a href="https://estudusfqedu-my.sharepoint.com/:b:/r/personal/abravos_estud_usfq_edu_ec/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fabravos%5Festud%5Fusfq%5Fedu%5Fec%2FDocuments%2FPortafolio%5FIIN2002%5FABravo%5FFall%5F202610%2FCertificados%2FPower%20BI%2FData%5FModeling%5FPowerBI%5FDataCamp%5FABravo%5FNov2026%2Epdf&amp;parent=%2Fpersonal%2Fabravos%5Festud%5Fusfq%5Fedu%5Fec%2FDocuments%2FPortafolio%5FIIN2002%5FABravo%5FFall%5F202610%2FCertificados%2FPower%20BI&amp;share=cQpdWbP9ydaFTLcGChSHT0R8EgUDvSf0yAmg%2Dvs4ITZ%5FV1jd8A" target="_blank" rel="noopener">Data Modeling in Power BI | DataCamp | Nov 2026</a></li>
+              <li><a href="https://estudusfqedu-my.sharepoint.com/:b:/r/personal/abravos_estud_usfq_edu_ec/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fabravos%5Festud%5Fusfq%5Fedu%5Fec%2FDocuments%2FPortafolio%5FIIN2002%5FABravo%5FFall%5F202610%2FCertificados%2FPower%20BI%2FData%5FVisualization%5FPowerBI%5FDataCamp%5FABravo%5FNov2026%2Epdf&amp;parent=%2Fpersonal%2Fabravos%5Festud%5Fusfq%5Fedu%5Fec%2FDocuments%2FPortafolio%5FIIN2002%5FABravo%5FFall%5F202610%2FCertificados%2FPower%20BI&amp;share=cQoMuTyVC08bTZHEvD%2DbFz1TEgUDOjjmV3grdJCJcH9SeX6Bjg" target="_blank" rel="noopener">Data Visualization in Power BI | DataCamp | Nov 2026</a></li>
+            </ul>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PROYECTOS ========== -->
+  <section id="proyectos">
+    <div class="container">
+      <h2 class="section-title">Proyectos</h2>
+
+      <nav class="projects-toc" aria-label="Tabla de contenidos de proyectos">
+        <a href="#powerbi-projects">Proyectos de Power BI</a>
+        <a href="#excel-projects">Proyectos de Excel</a>
+      </nav>
+
+      <div class="projects-grid">
+
+        <!-- ===== POWER BI ===== -->
+        <div class="project-category" id="powerbi-projects">
+          <h3 class="category-title">Proyectos de Power BI</h3>
+          <div class="projects-tabs" data-group="powerbi">
+            <div class="tabs-header" role="tablist" aria-label="Proyectos de Power BI">
+              <button class="tab-button active" type="button" role="tab" aria-selected="true" aria-controls="pbi-1" id="pbi-tab-1" data-tab="pbi-1">Pedidos y Entregas</button>
+              <button class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="pbi-2" id="pbi-tab-2" data-tab="pbi-2">Calidad y Paros</button>
+              <button class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="pbi-3" id="pbi-tab-3" data-tab="pbi-3">Producción Marzo</button>
+              <button class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="pbi-4" id="pbi-tab-4" data-tab="pbi-4">Producción 3 meses</button>
+              <!-- PENDIENTE D5: <button class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="pbi-5" id="pbi-tab-5" data-tab="pbi-5">Modelo y DAX</button> -->
+              <!-- PENDIENTE D6: <button class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="pbi-6" id="pbi-tab-6" data-tab="pbi-6">Dashboard publicado</button> -->
+              <!-- PENDIENTE D7: <button class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="pbi-7" id="pbi-tab-7" data-tab="pbi-7">Bicicletas Patito</button> -->
+            </div>
+
+            <!-- D1 -->
+            <div class="tab-panel active" id="pbi-1" role="tabpanel" aria-labelledby="pbi-tab-1">
+              <article class="project-card">
+                <div class="project-header">
+                  <h3>Metalúrgica Andina: Pedidos y Entregas (6 meses)</h3>
+                  <div class="project-meta">
+                    <span class="tag">Power BI</span>
+                    <span class="tag">Power Query</span>
+                    <span class="tag">Visualización</span>
+                  </div>
+                  <p class="project-desc">
+                    Reporte construido sobre el set de datos consolidado de seis meses de
+                    Metalúrgica Andina para dar seguimiento a pedidos y entregas.
+                  </p>
+                </div>
+                <div class="project-body">
+                  <div class="screenshots">
+                    <div class="screenshot" onclick="openLightbox(this)"><img src="imagenes/d1.jpg" alt="Reporte de pedidos y entregas" /><span></span></div>
+                  </div>
+
+                  <div class="project-actions">
+                    <!-- CAMBIAR: Link Publish to Web -->
+                    <a href="https://app.powerbi.com/view?r=eyJrIjoiMWRkYmY5MGItYmJkZS00ZTQ1LThkYjktZWE5ZWUzNWVjMDNlIiwidCI6IjlmMTE5OTYyLThjNjItNDMxYy1hOGVmLWU3ZTBhNDJkMTFmYyIsImMiOjR9" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Ver Dashboard Interactivo</a>
+                    <!-- CAMBIAR: Link de descarga del .pbix -->
+                    <a href="https://estudusfqedu-my.sharepoint.com/:u:/r/personal/abravos_estud_usfq_edu_ec/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fabravos%5Festud%5Fusfq%5Fedu%5Fec%2FDocuments%2FPortafolio%5FIIN2002%5FABravo%5FFall%5F202610%2FProyectos%2FPower%20BI%2FD1%2DMA%2D6M%20Pedidos%20y%20Entregas%2DABravo%2Epbix&amp;parent=%2Fpersonal%2Fabravos%5Festud%5Fusfq%5Fedu%5Fec%2FDocuments%2FPortafolio%5FIIN2002%5FABravo%5FFall%5F202610%2FProyectos%2FPower%20BI&amp;share=cQqpI61KxCfKT79zLYfWJIdmEgUDGeCDKlWE0XTPaVhB9CdlAQ" target="_blank" rel="noopener" class="btn btn-outline">Descargar .pbix</a>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- D2 -->
+            <div class="tab-panel" id="pbi-2" role="tabpanel" aria-labelledby="pbi-tab-2">
+              <article class="project-card">
+                <div class="project-header">
+                  <h3>Metalúrgica Andina: Calidad y Paros de Producción (3 meses)</h3>
+                  <div class="project-meta">
+                    <span class="tag">Power BI</span>
+                    <span class="tag">Calidad</span>
+                    <span class="tag">Producción</span>
+                  </div>
+                  <p class="project-desc">
+                    Análisis de calidad y paros de producción con un set de datos de tres meses
+                    de Metalúrgica Andina.
+                  </p>
+                </div>
+                <div class="project-body">
+                  <div class="screenshots">
+                    <div class="screenshot" onclick="openLightbox(this)"><img src="imagenes/d2.jpg" alt="Reporte de calidad y paros de producción" /><span></span></div>
+                  </div>
+
+                  <div class="project-actions">
+                    <a href="https://app.powerbi.com/view?r=eyJrIjoiNDlmZDcxZTktMjNjYy00MzdmLWJkYTgtMTQyY2Q4ZDlkYWRhIiwidCI6IjlmMTE5OTYyLThjNjItNDMxYy1hOGVmLWU3ZTBhNDJkMTFmYyIsImMiOjR9" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Ver Dashboard Interactivo</a>
+                    <a href="https://estudusfqedu-my.sharepoint.com/:u:/r/personal/abravos_estud_usfq_edu_ec/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fabravos%5Festud%5Fusfq%5Fedu%5Fec%2FDocuments%2FPortafolio%5FIIN2002%5FABravo%5FFall%5F202610%2FProyectos%2FPower%20BI%2FD2%2DMA%2D3M%20Calidad%20y%20Paros%20de%20Producci%C3%B3n%2DABravo%2Epbix&amp;parent=%2Fpersonal%2Fabravos%5Festud%5Fusfq%5Fedu%5Fec%2FDocuments%2FPortafolio%5FIIN2002%5FABravo%5FFall%5F202610%2FProyectos%2FPower%20BI&amp;share=cQqVQ2C7hGGwRL8p%5FJe0hJ1bEgUDrPJm%2D2nenTUmVo%5FhVmUcYA" target="_blank" rel="noopener" class="btn btn-outline">Descargar .pbix</a>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- D3 -->
+            <div class="tab-panel" id="pbi-3" role="tabpanel" aria-labelledby="pbi-tab-3">
+              <article class="project-card">
+                <div class="project-header">
+                  <h3>Metalúrgica Andina: Informe de Producción de Marzo</h3>
+                  <div class="project-meta">
+                    <span class="tag">Power BI</span>
+                    <span class="tag">Power Query</span>
+                    <span class="tag">Dashboard</span>
+                  </div>
+                  <p class="project-desc">
+                    Informe de producción de marzo con datos preparados y transformados en Power Query.
+                  </p>
+                </div>
+                <div class="project-body">
+                  <div class="screenshots">
+                    <div class="screenshot" onclick="openLightbox(this)"><img src="imagenes/d3.jpg" alt="Informe de producción de marzo" /><span></span></div>
+                  </div>
+
+                  <div class="project-actions">
+                    <a href="https://app.powerbi.com/view?r=eyJrIjoiMGRhYTE5YzktZGY5MS00MDQyLWE0OTEtOGM4ZmQzYzYxNGZkIiwidCI6IjlmMTE5OTYyLThjNjItNDMxYy1hOGVmLWU3ZTBhNDJkMTFmYyIsImMiOjR9" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Ver Dashboard Interactivo</a>
+                    <a href="https://estudusfqedu-my.sharepoint.com/:u:/r/personal/abravos_estud_usfq_edu_ec/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fabravos%5Festud%5Fusfq%5Fedu%5Fec%2FDocuments%2FPortafolio%5FIIN2002%5FABravo%5FFall%5F202610%2FProyectos%2FPower%20BI%2FD3%2DMA%2DInforme%20Produccion%2DMarzo%2DABravo%2Epbix&amp;parent=%2Fpersonal%2Fabravos%5Festud%5Fusfq%5Fedu%5Fec%2FDocuments%2FPortafolio%5FIIN2002%5FABravo%5FFall%5F202610%2FProyectos%2FPower%20BI&amp;share=cQpTH9oiJS6KQLxfVvygGAD0EgUDG9rZ10hpuP%5Fuk7keV1wJFg" target="_blank" rel="noopener" class="btn btn-outline">Descargar .pbix</a>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- D4 -->
+            <div class="tab-panel" id="pbi-4" role="tabpanel" aria-labelledby="pbi-tab-4">
+              <article class="project-card">
+                <div class="project-header">
+                  <h3>Metalúrgica Andina: Informe de Producción (3 meses)</h3>
+                  <div class="project-meta">
+                    <span class="tag">Power BI</span>
+                    <span class="tag">Power Query</span>
+                    <span class="tag">Actualización de datos</span>
+                  </div>
+                  <p class="project-desc">
+                    Ampliación del informe de producción con los datos de abril y mayo,
+                    integrados al modelo de Power Query.
+                  </p>
+                </div>
+                <div class="project-body">
+                  <div class="screenshots">
+                    <div class="screenshot" onclick="openLightbox(this)"><img src="imagenes/d4.jpg" alt="Producción de marzo a mayo" /><span></span></div>
+                    <div class="screenshot" onclick="openLightbox(this)"><img src="imagenes/d4-resumen.jpg" alt="Resumen del informe de producción" /><span></span></div>
+                  </div>
+
+                  <div class="project-actions">
+                    <a href="https://app.powerbi.com/view?r=eyJrIjoiZGVlMDViNTEtOWMxZi00NDZhLWJiYWMtZWI3NTQzZGFkYjk1IiwidCI6IjlmMTE5OTYyLThjNjItNDMxYy1hOGVmLWU3ZTBhNDJkMTFmYyIsImMiOjR9" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Ver Dashboard Interactivo</a>
+                    <a href="https://estudusfqedu-my.sharepoint.com/:u:/r/personal/abravos_estud_usfq_edu_ec/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fabravos%5Festud%5Fusfq%5Fedu%5Fec%2FDocuments%2FPortafolio%5FIIN2002%5FABravo%5FFall%5F202610%2FProyectos%2FPower%20BI%2FD4%2DMA%2DInforme%20Produccion%2D3M%2DABravo%2Epbix&amp;parent=%2Fpersonal%2Fabravos%5Festud%5Fusfq%5Fedu%5Fec%2FDocuments%2FPortafolio%5FIIN2002%5FABravo%5FFall%5F202610%2FProyectos%2FPower%20BI&amp;share=cQo%5FJaCNrLwnQafNX5fb842BEgUDjzRGdLsB4Fza5bAQifXdnA" target="_blank" rel="noopener" class="btn btn-outline">Descargar .pbix</a>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- D5: PENDIENTE, quitar el comentario cuando subas el archivo
+
+            <div class="tab-panel" id="pbi-5" role="tabpanel" aria-labelledby="pbi-tab-5">
+              <article class="project-card">
+                <div class="project-header">
+                  <h3>Metalúrgica Andina: Modelo de datos y medidas DAX</h3>
+                  <div class="project-meta">
+                    <span class="tag">Power BI</span>
+                    <span class="tag">Modelado</span>
+                    <span class="tag">DAX</span>
+                  </div>
+                  <p class="project-desc">
+                    Informe enfocado en el modelo de datos y en medidas DAX para el análisis de producción.
+                  </p>
+                </div>
+                <div class="project-body">
+                  <div class="screenshots">
+                    <div class="screenshot" onclick="openLightbox(this)"><img alt="Modelo de datos" /><span>Captura 1: Modelo de datos</span></div>
+                    <div class="screenshot" onclick="openLightbox(this)"><img alt="Medidas DAX" /><span>Captura 2: Medidas DAX</span></div>
+                  </div>
+                  <div class="project-actions">
+                    <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Ver Dashboard Interactivo</a>
+                    <a href="#" target="_blank" class="btn btn-outline">Descargar .pbix</a>
+                  </div>
+                </div>
+              </article>
+            </div>
+            -->
+
+            <!-- D6: PENDIENTE, quitar el comentario cuando subas el archivo
+
+            <div class="tab-panel" id="pbi-6" role="tabpanel" aria-labelledby="pbi-tab-6">
+              <article class="project-card">
+                <div class="project-header">
+                  <h3>Metalúrgica Andina: Dashboard y Publicación</h3>
+                  <div class="project-meta">
+                    <span class="tag">Power BI</span>
+                    <span class="tag">Power BI Service</span>
+                    <span class="tag">Publish to Web</span>
+                  </div>
+                  <p class="project-desc">
+                    Dashboard final de producción, actualizado y publicado en Power BI Service.
+                  </p>
+                </div>
+                <div class="project-body">
+                  <div class="screenshots">
+                    <div class="screenshot" onclick="openLightbox(this)"><img alt="Dashboard publicado" /><span>Captura 1: Dashboard</span></div>
+                    <div class="screenshot" onclick="openLightbox(this)"><img alt="Detalle del dashboard" /><span>Captura 2: Detalle</span></div>
+                  </div>
+                  <div class="project-actions">
+                    <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Ver Dashboard Interactivo</a>
+                    <a href="#" target="_blank" class="btn btn-outline">Descargar .pbix</a>
+                  </div>
+                  <p class="publish-note">
+                    <strong>Publish to Web:</strong> este dashboard está publicado en Power BI Service
+                    y se puede abrir sin licencia.
+                  </p>
+                </div>
+              </article>
+            </div>
+            -->
+
+            <!-- D7: PENDIENTE, quitar el comentario cuando subas el archivo
+
+            <div class="tab-panel" id="pbi-7" role="tabpanel" aria-labelledby="pbi-tab-7">
+              <article class="project-card">
+                <div class="project-header">
+                  <h3>Bicicletas Patito: Mi informe</h3>
+                  <div class="project-meta">
+                    <span class="tag">Power BI</span>
+                    <span class="tag">Modelo estrella</span>
+                    <span class="tag">DAX</span>
+                    <span class="tag">Proyecto grupal</span>
+                  </div>
+                  <p class="project-desc">
+                    Herramienta de reporting para la gerencia de Bicicletas Patito: desempeño de ventas
+                    y rentabilidad, productos y categorías, devoluciones, clientes y distribución geográfica.
+                    Partí del proyecto de mi grupo y agregué mi propia página con una nueva medida DAX.
+                  </p>
+                </div>
+                <div class="project-body">
+                  <div class="screenshots">
+                    <div class="screenshot" onclick="openLightbox(this)"><img alt="Executive Overview" /><span>Captura 1: Executive Overview</span></div>
+                    <div class="screenshot" onclick="openLightbox(this)"><img alt="Página agregada" /><span>Captura 2: Mi página</span></div>
+                  </div>
+                  <div class="project-actions">
+                    <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Ver Dashboard Interactivo</a>
+                    <a href="#" target="_blank" class="btn btn-outline">Descargar .pbix</a>
+                  </div>
+                </div>
+              </article>
+            </div>
+            -->
+          </div>
+        </div>
+
+        <!-- ===== EXCEL ===== -->
+        <div class="project-category" id="excel-projects">
+          <h3 class="category-title">Proyectos de Excel</h3>
+          <div class="projects-tabs" data-group="excel">
+            <div class="tabs-header" role="tablist" aria-label="Proyectos de Excel">
+              <button class="tab-button active" type="button" role="tab" aria-selected="true" aria-controls="excel-1" id="excel-tab-1" data-tab="excel-1">Metalúrgica Andina</button>
+            </div>
+            <div class="tab-panel active" id="excel-1" role="tabpanel" aria-labelledby="excel-tab-1">
+              <article class="project-card">
+                <div class="project-header">
+                  <h3>Metalúrgica Andina: Consolidado de datos</h3>
+                  <div class="project-meta">
+                    <span class="tag">Excel</span>
+                    <span class="tag">Consolidación</span>
+                    <span class="tag">Pedidos</span>
+                  </div>
+                  <p class="project-desc">
+                    Libros de Excel con los datos de Metalúrgica Andina: pedidos, datos de abril y mayo
+                    y el consolidado que luego se usó como base para los reportes de Power BI.
+                  </p>
+                </div>
+                <div class="project-body">
+                  <div class="project-actions">
+                    <a href="https://estudusfqedu-my.sharepoint.com/:x:/g/personal/abravos_estud_usfq_edu_ec/cQpK8Uw51LpoRYrlgMhhPbylEgUD4f82ALPl-oCWYJ7Ccj1dsw" target="_blank" rel="noopener" class="btn btn-primary">Ver consolidado</a>
+                    <a href="https://estudusfqedu-my.sharepoint.com/:x:/g/personal/abravos_estud_usfq_edu_ec/cQpTh-4thMoaTZ9_fAJ2RcSwEgUDOuSvQ0z4StdmuGMdP7C-TQ" target="_blank" rel="noopener" class="btn btn-outline">Pedidos .xlsx</a>
+                    <a href="https://estudusfqedu-my.sharepoint.com/:x:/g/personal/abravos_estud_usfq_edu_ec/cQpz3Tl3WNBlTrggUYYAf2EVEgUDK7zQFhToyzqAclGAsjjgeg" target="_blank" rel="noopener" class="btn btn-outline">Datos .xlsx</a>
+                    <a href="https://estudusfqedu-my.sharepoint.com/:x:/g/personal/abravos_estud_usfq_edu_ec/cQpcTZoNKbuQR6EuZRH3QU1qEgUD05X0tVQJbuA_j__aNO9CkA" target="_blank" rel="noopener" class="btn btn-outline">Datos abril y mayo .xlsx</a>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CONTACTO ========== -->
+  <section class="contact-section" id="contacto">
+    <div class="container">
+      <h2 class="section-title">Contacto</h2>
+      <p class="section-subtitle">¿Te interesa mi perfil? Escríbeme.</p>
+      <div class="contact-grid">
+        <!-- CAMBIAR: Tus datos de contacto -->
+        <div class="contact-card">
+          <div class="icon">✉️</div>
+          <h4>Email</h4>
+          <a href="mailto:abravos@estud.usfq.edu.ec">abravos@estud.usfq.edu.ec</a>
+        </div>
+        <!-- CAMBIAR: tarjeta de LinkedIn cuando tengas el link -->
+        <div class="contact-card">
+          <div class="icon">📍</div>
+          <h4>Ubicación</h4>
+          <span>Quito, Ecuador</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer>
+    <div class="container">
+      <p>© 2026 Anna Bravo · Portafolio IIN 2002 Analítica y Power BI</p>
+      <p style="margin-top: 6px; font-size: 0.85rem;">Plantilla de Enrique Escobar</p>
+    </div>
+  </footer>
+
+  <!-- ========== LIGHTBOX ========== -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" aria-label="Cerrar">×</button>
+    <img src="" alt="Captura ampliada" id="lightboxImg" />
+  </div>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 20);
+    });
+
+    document.querySelectorAll('.projects-tabs').forEach((tabSet) => {
+      const tabButtons = tabSet.querySelectorAll('.tab-button');
+      const tabPanels = tabSet.querySelectorAll('.tab-panel');
+      tabButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+          const target = button.dataset.tab;
+          tabButtons.forEach((btn) => {
+            const isActive = btn === button;
+            btn.classList.toggle('active', isActive);
+            btn.setAttribute('aria-selected', String(isActive));
+            btn.tabIndex = isActive ? 0 : -1;
+          });
+          tabPanels.forEach((panel) => {
+            const isActive = panel.id === target;
+            panel.classList.toggle('active', isActive);
+            panel.hidden = !isActive;
+          });
+        });
+      });
+      tabPanels.forEach((panel) => { panel.hidden = !panel.classList.contains('active'); });
+    });
+
+    function openLightbox(element) {
+      const img = element.querySelector('img');
+      if (!img || !img.getAttribute('src')?.trim()) return;
+      const lightboxImg = document.getElementById('lightboxImg');
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt || 'Captura del dashboard';
+      document.getElementById('lightbox').classList.add('active');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('active');
+    }
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
+</body>
+</html>
